@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>travel planner ai — Smart Travel Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=Sora:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="container nav-inner">
+    <a class="brand" href="#">
+      <span class="logo">✈️</span> travel planner
+      <span>AI</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#planner">Plan Trip</a>
+      <a href="#results">Recommendations</a>
+      <a href="#itinerary">Itinerary</a>
+      <a href="#budget">Budget</a>
+    </nav>
+    <button class="btn btn-ghost mobile-menu" id="menuBtn">☰</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="container hero-inner">
+    <div class="hero-text">
+      <span class="pill">AI-powered trip planning</span>
+      <h1>Plan smarter trips,<br><span class="gradient-text">in seconds.</span></h1>
+      <p>Tell travel planner ai your destination, budget, food preference and travel style. Get famous attractions, restaurants, a complete itinerary and a clear expense estimate.</p>
+      <div class="hero-actions">
+        <a href="#planner" class="btn btn-primary">Start planning</a>
+        <a href="#results" class="btn btn-outline">View sample plan</a>
+      </div>
+      <div class="stats">
+        <div><strong>50+</strong><span>Destinations</span></div>
+        <div><strong>AI</strong><span>Itinerary engine</span></div>
+        <div><strong>Live</strong><span>Budget estimate</span></div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="mini-card">
+        <div class="mini-title">Trip preview</div>
+        <div class="mini-row"><span>Destination</span><b id="previewDestination">Goa, India</b></div>
+        <div class="mini-row"><span>Days</span><b id="previewDays">4</b></div>
+        <div class="mini-row"><span>Budget</span><b id="previewBudget">₹25,000</b></div>
+        <div class="mini-row"><span>Style</span><b id="previewStyle">Balanced</b></div>
+        <div class="progress"><div id="previewBar" style="width:72%"></div></div>
+        <div class="mini-note">Estimated budget usage</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main>
+<section id="planner" class="section">
+  <div class="container">
+    <div class="section-head">
+      <h2>Create your travel plan</h2>
+      <p>Fill in your trip details. travel planner ai  will suggest places, restaurants, activities and a practical budget.</p>
+    </div>
+
+    <form id="tripForm" class="planner-card" autocomplete="off">
+      <div class="grid">
+        <label>
+          <span>Destination</span>
+          <input id="destination" list="destinationList" placeholder="e.g. Goa, Manali, Paris" required>
+          <datalist id="destinationList"></datalist>
+        </label>
+
+        <label>
+          <span>Start date</span>
+          <input type="date" id="startDate" required>
+        </label>
+
+        <label>
+          <span>Trip duration</span>
+          <select id="days">
+            <option value="2">2 days</option>
+            <option value="3">3 days</option>
+            <option value="4" selected>4 days</option>
+            <option value="5">5 days</option>
+            <option value="6">6 days</option>
+            <option value="7">7 days</option>
+          </select>
+        </label>
+
+        <label>
+          <span>Total budget (₹)</span>
+          <input type="number" id="budget" min="1000" step="500" placeholder="25000" required>
+        </label>
+
+        <label>
+          <span>Travelers</span>
+          <input type="number" id="travelers" min="1" max="20" value="2" required>
+        </label>
+
+        <label>
+          <span>Food preference</span>
+          <select id="food">
+            <option value="any">Any cuisine</option>
+            <option value="vegetarian">Vegetarian</option>
+            <option value="vegan">Vegan</option>
+            <option value="non-vegetarian">Non-vegetarian</option>
+            <option value="street-food">Street food</option>
+            <option value="fine-dining">Fine dining</option>
+          </select>
+        </label>
+
+        <label>
+          <span>Travel style</span>
+          <select id="style">
+            <option value="balanced">Balanced</option>
+            <option value="budget">Budget-friendly</option>
+            <option value="luxury">Luxury</option>
+            <option value="adventure">Adventure</option>
+            <option value="family">Family-friendly</option>
+            <option value="romantic">Romantic</option>
+          </select>
+        </label>
+
+        <label>
+          <span>Travel mode</span>
+          <select id="transport">
+            <option value="flight">Flight</option>
+            <option value="train">Train</option>
+            <option value="bus">Bus</option>
+            <option value="car">Car / self-drive</option>
+            <option value="local">Local transport</option>
+          </select>
+        </label>
+      </div>
+
+      <label class="full">
+        <span>Special interests <small>(optional)</small></span>
+        <input id="interests" placeholder="Beaches, temples, nightlife, trekking, shopping...">
+      </label>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary btn-large" id="submitBtn">Generate AI travel plan</button>
+        <button type="reset" class="btn btn-outline">Reset</button>
+      </div>
+      <p class="form-note">No account required. Your plan is generated in your browser; connect the Flask backend to enable live AI generation.</p>
+    </form>
+  </div>
+</section>
+
+<section id="results" class="section alt">
+  <div class="container">
+    <div id="loading" class="loading hidden">
+      <div class="spinner"></div>
+      <h3>Creating your personalised trip plan…</h3>
+      <p>Analyzing destination, budget, food preference and travel style.</p>
+    </div>
+
+    <div id="errorBox" class="error hidden"></div>
+
+    <div id="resultsArea" class="hidden">
+      <div class="result-head">
+        <div>
+          <span class="pill">Your AI travel plan</span>
+          <h2 id="resultTitle">Goa, India</h2>
+          <p id="resultSummary"></p>
+        </div>
+        <button class="btn btn-outline" id="printBtn">Print / Save PDF</button>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active" data-tab="places">Famous places</button>
+        <button class="tab" data-tab="restaurants">Restaurants</button>
+        <button class="tab" data-tab="itinerary">Itinerary</button>
+        <button class="tab" data-tab="budget">Budget</button>
+      </div>
+
+      <div id="tab-places" class="tab-panel active">
+        <div class="cards" id="placesGrid"></div>
+      </div>
+
+      <div id="tab-restaurants" class="tab-panel">
+        <div class="cards" id="restaurantGrid"></div>
+      </div>
+
+      <div id="tab-itinerary" class="tab-panel">
+        <div class="timeline" id="itineraryList"></div>
+      </div>
+
+      <div id="tab-budget" class="tab-panel">
+        <div class="budget-layout">
+          <div class="budget-card">
+            <h3>Estimated expenses</h3>
+            <div id="budgetBars"></div>
+          </div>
+          <div class="budget-card total">
+            <h3>Total estimated cost</h3>
+            <div class="total-amount" id="totalCost">₹0</div>
+            <p id="budgetStatus"></p>
+            <div class="tips" id="travelTips"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <h2>Why use travel planner AI?</h2>
+      <p>A complete travel assistant designed for fast, useful and beautiful trip planning.</p>
+    </div>
+    <div class="cards feature-grid">
+      <article class="feature"><span>🧭</span><h3>Smart recommendations</h3><p>Get attractions matched to your destination, interests and travel style.</p></article>
+      <article class="feature"><span>🍽️</span><h3>Food discovery</h3><p>Find restaurants and local food options based on your preference.</p></article>
+      <article class="feature"><span>📅</span><h3>Day-wise itinerary</h3><p>Turn ideas into a structured plan with morning, afternoon and evening activities.</p></article>
+      <article class="feature"><span>💰</span><h3>Budget clarity</h3><p>See travel, stay, food, activity and local transport costs before you leave.</p></article>
+      <article class="feature"><span>🤖</span><h3>AI-ready</h3><p>Connect an AI API through the included Flask backend for dynamic plans.</p></article>
+      <article class="feature"><span>📱</span><h3>Responsive design</h3><p>Works smoothly on mobile, tablet and desktop with a modern interface.</p></article>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div>
+      <div class="brand"><span class="logo">✈️</span> Wander<span>AI</span></div>
+      <p>Smart travel planning with AI-generated recommendations.</p>
+    </div>
+    <p>© 2026 travel planner ai by v.akhil · College project demo</p>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
